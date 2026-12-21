@@ -59,7 +59,7 @@
     ["08 — GET IN TOUCH","08 — GET IN TOUCH"],["لنبنِ شيئاً مفيداً.","Let’s Build Something Useful."],
     ["للتعاون التقني أو مناقشة المشاريع، يسعدني التواصل عبر واتساب أو GitHub.","For technical collaboration or project discussions, feel free to reach me on WhatsApp or GitHub."],
     ["راسلني عبر واتساب ↗","Message me on WhatsApp ↗"],["استكشف GitHub الخاص بي ↗","Explore my GitHub ↗"],
-    ["واتساب:","WhatsApp:"],["سيُضاف البريد الإلكتروني بعد تحديد عنوان التواصل الذي أريد نشره.","An email address will be added once I choose the contact address to publish."],
+    ["واتساب:","WhatsApp:"],["البريد الإلكتروني:","Email:"],
     ["صُنع بشغف للتعلم والبناء.","Made with a passion for learning and building."],["العودة إلى الأعلى ↑","Back to Top ↑"],
     ["الصورة الشخصية لمحمد عوض","Mohammed Awad’s profile photo"],
     ["المطور · الكاتب · صانع المحتوى","Developer · Writer · Creator"],
