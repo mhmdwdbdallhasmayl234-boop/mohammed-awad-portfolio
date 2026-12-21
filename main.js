@@ -19,25 +19,47 @@
   const textNodes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) textNodes.push(walker.currentNode);
-  const original = textNodes.map(node => node.nodeValue);
+  const englishOriginal = textNodes.map(node => node.nodeValue);
+  const arabicTranslations = new Map(
+    [...translations.entries()].map(([arabic, english]) => [english, arabic])
+  );
   let english = false;
-  if (languageButton) languageButton.addEventListener("click", () => {
-    english = !english;
-    textNodes.forEach((node, index) => {
-      const raw = original[index];
-      const trimmed = raw.trim();
-      if (!trimmed) return;
-      const translated = translations.get(trimmed);
-      if (english && translated) node.nodeValue = raw.replace(trimmed, translated);
-      else if (!english) node.nodeValue = raw;
-    });
-    document.documentElement.lang = english ? "en" : "ar";
-    document.documentElement.dir = english ? "ltr" : "rtl";
-    languageButton.textContent = english ? "عربي" : "EN";
-    languageButton.setAttribute("aria-label", english ? "التبديل إلى العربية" : "Switch to English");
-    document.title = english ? "Mohammed Awad | Developer, Writer & Creator" : "محمد عوض | مطور وكاتب وصانع محتوى";
-    if (toggle) toggle.textContent = english ? "Menu" : "القائمة";
+
+  // The page content is authored in English; render Arabic by default.
+  textNodes.forEach((node, index) => {
+    const raw = englishOriginal[index];
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+    const arabic = arabicTranslations.get(trimmed);
+    if (arabic) node.nodeValue = raw.replace(trimmed, arabic);
   });
+
+  if (languageButton) {
+    languageButton.textContent = "EN";
+    languageButton.setAttribute("aria-label", "Switch to English");
+    languageButton.addEventListener("click", () => {
+      english = !english;
+      textNodes.forEach((node, index) => {
+        const raw = englishOriginal[index];
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+        if (english) {
+          node.nodeValue = raw;
+        } else {
+          const arabic = arabicTranslations.get(trimmed);
+          node.nodeValue = arabic ? raw.replace(trimmed, arabic) : raw;
+        }
+      });
+      document.documentElement.lang = english ? "en" : "ar";
+      document.documentElement.dir = english ? "ltr" : "rtl";
+      languageButton.textContent = english ? "عربي" : "EN";
+      languageButton.setAttribute("aria-label", english ? "Switch to Arabic" : "Switch to English");
+      document.title = english
+        ? "Mohammed Awad | Developer, Writer & Creator"
+        : "محمد عوض | مطور وكاتب وصانع محتوى";
+      if (toggle) toggle.textContent = english ? "Menu" : "القائمة";
+    });
+  }
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
