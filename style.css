@@ -11,3 +11,25 @@
 .profile-photo-wrap{padding:14px 14px 0;text-align:center}.profile-photo{display:block;width:100%;max-height:285px;object-fit:cover;object-position:center 30%;border:1px solid rgba(101,240,164,.2)}.profile-photo-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px 12px;color:var(--green);font:11px var(--mono);direction:ltr}.profile-photo-caption span{color:var(--muted);font-size:9px}@media(max-width:760px){.profile-photo{max-height:320px;object-fit:contain;background:#0b120e}}
 
 .contact-actions{justify-content:center;flex-wrap:wrap}
+
+/* Refined profile and language switch */
+.header-tools{display:flex;align-items:center;gap:10px}
+.language-toggle{min-width:42px;height:36px;padding:0 10px;border:1px solid var(--green);background:transparent;color:var(--green);font:700 12px var(--mono);cursor:pointer;border-radius:999px}
+.language-toggle:hover{background:var(--green);color:#07130b}
+.profile-photo-wrap{padding:24px 14px 0;display:flex;flex-direction:column;align-items:center}
+.profile-photo{width:190px;height:190px;max-height:none;aspect-ratio:1/1;object-fit:cover;object-position:center 28%;border:3px solid var(--green);border-radius:50%;padding:5px;background:#0b120e;box-shadow:0 0 0 8px rgba(101,240,164,.07),0 12px 35px #0008}
+.profile-photo-caption{justify-content:center;flex-direction:column;gap:2px;padding:14px 4px 18px;text-align:center}
+.profile-photo-caption strong{font-size:13px}
+.profile-photo-caption span{font-size:10px}
+.terminal-card{overflow:hidden}
+@media(max-width:760px){.profile-photo{width:170px;height:170px;max-height:none;object-fit:cover}.header-tools{gap:8px}}
+html[dir="ltr"] body{text-align:left}
+html[dir="ltr"] .site-header,html[dir="ltr"] .site-footer{direction:ltr}
+html[dir="ltr"] .site-nav{direction:ltr}
+html[dir="ltr"] .about{direction:ltr}
+html[dir="ltr"] .journey-line{border-right:0;border-left:1px solid #65f0a455;margin-right:0;margin-left:7px;padding-right:0;padding-left:28px}
+html[dir="ltr"] .journey-dot{right:auto;left:-34px}
+html[dir="ltr"] .hero-meta{justify-content:flex-start}
+html[dir="ltr"] .eyebrow{letter-spacing:.8px}
+html[dir="ltr"] .terminal-card{direction:ltr}
+html[dir="ltr"] .indent{padding-left:20px;padding-right:0}
